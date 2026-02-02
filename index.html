@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Name Copier</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Select Files to Copy Names</h1>
+    <input type="file" id="fileInput" multiple>
+    <button id="copyButton">Copy File Names</button>
+    
+    <script>
+        document.getElementById('copyButton').addEventListener('click', function() {
+            const fileInput = document.getElementById('fileInput');
+            const files = fileInput.files;
+            let fileNames = [];
+
+            for (let i = 0; i < files.length; i++) {
+                fileNames.push(files[i].name);
+            }
+
+            const csv = fileNames.join(', ');
+
+            // Copy to clipboard
+            navigator.clipboard.writeText(csv).then(() => {
+                alert('File names copied to clipboard: ' + csv);
+            }).catch(err => {
+                console.error('Could not copy text: ', err);
+            });
+        });
+    </script>
+</body>
+</html>
